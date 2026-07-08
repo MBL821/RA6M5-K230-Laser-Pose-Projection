@@ -1,2 +1,30 @@
-# RA6M5-K230-Laser-Pose-Projection
-A laser interactive projection system based on Renesas RA6M5 and K230 human pose keypoint detection.
+# 基于RA6M5的人体动作识别激光交互投影系统
+
+本项目设计并实现了一套基于瑞萨 RA6M5 与 K230 的人体动作识别激光交互投影系统。系统采用“上位机/边缘视觉识别 + 下位机实时控制”的协同架构：K230 通过摄像头采集人体图像并提取人体关键点信息，经串口发送至 RA6M5；RA6M5 完成协议解析、图案切换、动态特效生成、双路 DAC 输出和 RGB 激光控制，驱动振镜实现人体动作交互投影。
+
+## 功能特点
+
+- K230 人体关键点识别
+- RA6M5 实时串口解析
+- 人体火柴人激光投影
+- 静态图案投影
+- 动态特效投影
+- 串口屏交互控制
+- 双路 DAC 振镜控制
+- RGB 激光颜色切换
+
+## 主要代码
+
+- `main code/src/hal_entry.c`：主控制逻辑
+- `main code/src/laser_control.c`：激光绘图与动态特效
+- `main code/src/protocol.c`：人体关键点串口协议解析
+- `main code/src/hmi_driver.c`：串口屏按键解析
+- `main code/k230_pose_uart.py`：K230 人体关键点识别与坐标发送
+
+## 硬件组成
+
+- 瑞萨 RA6M5 开发板
+- K230 CanMV 视觉模块
+- RGB 激光模组
+- 双路振镜
+- 串口屏
